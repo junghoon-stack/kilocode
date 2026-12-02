@@ -13,6 +13,7 @@ import {
   DaemonCommand,
   DevAliasCommand,
   DevSetupCommand,
+  KiloplusCommand,
   KiloConsoleCommand,
   ProfileCommand,
   PromoCommand,
@@ -53,6 +54,7 @@ export namespace KiloCli {
       .command(RollCallCommand)
       .command(ProfileCommand)
       .command(AutoCommand)
+      .command(KiloplusCommand)
       .command(QuestCommand)
       .command(CheckinCommand)
       .command(RankCommand)
