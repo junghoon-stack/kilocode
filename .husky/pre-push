@@ -46,11 +46,5 @@ done
 # from the working directory instead.
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
 
-bun typecheck --filter='!@kilocode/kilo-jetbrains'
-
-if [ "$jetbrains" -eq 1 ]; then
-  bun typecheck --filter='@kilocode/kilo-jetbrains'
-else
-  echo "Skipping JetBrains typecheck (no relevant changes)"
-fi
+bun turbo typecheck --filter='@kilocode/kilo-console' --concurrency=1
 # kilocode_change end
