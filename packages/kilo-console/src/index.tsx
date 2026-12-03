@@ -13,6 +13,7 @@ const ProjectConsoleRoute = lazy(() =>
 const ConfigLayout = lazy(() => import("./layouts/ConfigLayout").then((mod) => ({ default: mod.ConfigLayout })))
 const ProfileRoute = lazy(() => import("./routes/profile/ProfileRoute").then((mod) => ({ default: mod.ProfileRoute })))
 const LoginRoute = lazy(() => import("./routes/profile/LoginRoute").then((mod) => ({ default: mod.LoginRoute })))
+const WebdevRoute = lazy(() => import("./routes/webdev/WebdevRoute").then((mod) => ({ default: mod.WebdevRoute })))
 
 const root = document.getElementById("root")
 if (!root) throw new Error("Missing root element")
@@ -32,6 +33,7 @@ render(
         {routes()}
       </Route>
       <Route path="/profile" component={ProfileRoute} />
+      <Route path="/webdev" component={WebdevRoute} />
       <Route path="/kilo/login" component={LoginRoute} />
       <Route path="/settings" component={ConfigLayout}>
         {routes()}

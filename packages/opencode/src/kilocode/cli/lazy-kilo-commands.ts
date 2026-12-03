@@ -48,6 +48,13 @@ export const PromoCommand = lazy({
   load: async () => (await import("@/kilocode/cli/cmd/promo")).PromoCommand,
 })
 
+export const KiloplusCommand = lazy({
+  command: "+",
+  aliases: ["kiloplus"],
+  describe: "Kilo+ unified agentic terminal: team fan-out, self-correction loop, pipes, inline edits",
+  load: async () => (await import("@/kilocode/cli/cmd/kiloplus")).KiloplusCommand,
+})
+
 export const AutoCommand = lazy({
   command: "auto",
   describe: "custom auto routers: register client models and run client evals",

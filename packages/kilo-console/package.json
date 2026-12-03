@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 3017",
+    "dev:webdev": "bun run src/server/webdev-server.ts",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 3018",
     "test": "bun test src",
@@ -12,12 +13,14 @@
     "typecheck": "tsgo --noEmit"
   },
   "dependencies": {
+    "@kilocode/cli": "workspace:*",
     "@kilocode/kilo-indexing": "workspace:*",
     "@kilocode/kilo-web-ui": "workspace:*",
     "@kilocode/sdk": "workspace:*",
     "@pierre/diffs": "catalog:",
     "@solidjs/router": "catalog:",
     "ghostty-web": "0.4.0",
+    "postgres": "^3.4.7",
     "solid-js": "catalog:",
     "yaml": "2.8.3"
   },
