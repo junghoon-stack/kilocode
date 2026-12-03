@@ -8,8 +8,9 @@ export default defineConfig({
   base: process.env.KILO_CONSOLE_BASE ?? "/",
   plugins: [solidPlugin()],
   server: {
-    host: "127.0.0.1",
-    port: 3017,
+    host: "0.0.0.0",
+    port: 3000,
+    allowedHosts: true,
   },
   resolve: {
     alias: [{ find: /^katex\/dist\/katex\.min\.css$/, replacement: emptyKatex }],

@@ -1,0 +1,655 @@
+/* ==========================================================================
+   KILO ULTIMATE EDITION — V5 DESIGN SYSTEM & SIGNATURE STYLES
+   ========================================================================== */
+
+:root {
+  --font-family-sans: "Inter", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: "JetBrains Mono", "Roboto Mono", monospace;
+
+  --kilo-lime: #c6f135;
+  --kilo-lime-glow: rgba(198, 241, 53, 0.22);
+  --kilo-cyan: #22d3ee;
+  --kilo-cyan-glow: rgba(34, 211, 238, 0.22);
+  --kilo-bg-deep: #090c10;
+  --kilo-bg-card: #0f141c;
+  --kilo-bg-card-hover: #161c26;
+  --kilo-bg-panel: #131822;
+  --kilo-border: #1f2735;
+  --kilo-border-glow: #2d384c;
+  --kilo-text-main: #f0f4f8;
+  --kilo-text-muted: #8b9bb4;
+  --kilo-text-dim: #5c6c84;
+}
+
+html,
+body,
+#root,
+.kilo-console,
+.console-shell,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-family-sans) !important;
+}
+
+code,
+pre,
+.mono,
+.kilo-terminal-box {
+  font-family: var(--font-family-mono) !important;
+}
+
+/* ─── Top Header Hub Bar ─────────────────────────────────────────────────── */
+
+.kilo-hub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.25rem;
+  height: 3.5rem;
+  background: rgba(13, 17, 23, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--kilo-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.kilo-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--kilo-text-main);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.kilo-brand-tag {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: var(--kilo-lime-glow);
+  color: var(--kilo-lime);
+  border: 1px solid rgba(198, 241, 53, 0.4);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.kilo-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.kilo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #151b24;
+  border: 1px solid var(--kilo-border);
+  color: var(--kilo-text-main);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.kilo-chip:hover {
+  border-color: var(--kilo-lime);
+  background: #1c2431;
+}
+
+.kilo-chip.credit {
+  background: rgba(198, 241, 53, 0.08);
+  border-color: rgba(198, 241, 53, 0.35);
+  color: var(--kilo-lime);
+}
+
+.kilo-chip.checkin-active {
+  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.4);
+  color: var(--kilo-cyan);
+  animation: pulse-glow 2.5s infinite;
+}
+
+.kilo-chip.savings {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #10b981;
+}
+
+.kilo-chip.rank {
+  background: rgba(168, 85, 247, 0.1);
+  border-color: rgba(168, 85, 247, 0.3);
+  color: #c084fc;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.3); }
+  50% { box-shadow: 0 0 10px 2px rgba(34, 211, 238, 0.3); }
+}
+
+/* ─── Studio Main Layout & Bento Grid ────────────────────────────────────── */
+
+.kilo-studio-container {
+  padding: 1.5rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  min-height: calc(100vh - 3.5rem);
+  overflow-y: auto;
+}
+
+.kilo-section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.kilo-section-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.35rem;
+}
+
+.kilo-section-desc {
+  font-size: 0.85rem;
+  color: var(--kilo-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.kilo-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem;
+}
+
+.kilo-card {
+  background: var(--kilo-bg-card);
+  border: 1px solid var(--kilo-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kilo-card:hover {
+  border-color: var(--kilo-border-glow);
+}
+
+.kilo-card.highlight {
+  border-color: rgba(198, 241, 53, 0.35);
+  background: linear-gradient(180deg, rgba(198, 241, 53, 0.04) 0%, var(--kilo-bg-card) 100%);
+}
+
+.kilo-card.highlight-cyan {
+  border-color: rgba(34, 211, 238, 0.35);
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.04) 0%, var(--kilo-bg-card) 100%);
+}
+
+/* ─── Mode Pills & Quick Launchers ────────────────────────────────────────── */
+
+.kilo-mode-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #0d121a;
+  padding: 0.3rem;
+  border-radius: 10px;
+  border: 1px solid var(--kilo-border);
+  overflow-x: auto;
+}
+
+.kilo-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--kilo-text-muted);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.kilo-mode-btn:hover {
+  color: #fff;
+  background: #1a2230;
+}
+
+.kilo-mode-btn.active {
+  background: var(--kilo-lime);
+  color: #000;
+  font-weight: 700;
+}
+
+/* ─── Dry-Run Radar Receipt ──────────────────────────────────────────────── */
+
+.kilo-radar-card {
+  background: #0d131c;
+  border: 1px solid #232d3d;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.kilo-radar-receipt {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  background: #080b10;
+  border: 1px dashed #283344;
+  border-radius: 8px;
+  padding: 0.85rem;
+}
+
+.kilo-receipt-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.kilo-receipt-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--kilo-text-dim);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.kilo-receipt-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.kilo-receipt-val.free {
+  color: var(--kilo-lime);
+}
+
+.kilo-receipt-val.speed {
+  color: var(--kilo-cyan);
+}
+
+/* ─── DAG Step Pipeline ───────────────────────────────────────────────────── */
+
+.kilo-dag-pipeline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.75rem 0;
+}
+
+.kilo-dag-node {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  background: #111722;
+  border: 1px solid var(--kilo-border);
+  font-size: 0.8rem;
+  color: var(--kilo-text-muted);
+  white-space: nowrap;
+  position: relative;
+}
+
+.kilo-dag-node.active {
+  background: #182232;
+  border-color: var(--kilo-lime);
+  color: #fff;
+  box-shadow: 0 0 12px var(--kilo-lime-glow);
+}
+
+.kilo-dag-node.completed {
+  border-color: #10b981;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.kilo-dag-node.healing {
+  border-color: #f59e0b;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+  animation: pulse-glow 1.5s infinite;
+}
+
+.kilo-dag-arrow {
+  color: var(--kilo-text-dim);
+  font-size: 0.8rem;
+}
+
+/* ─── WebDev 5-Tab Studio Workspace ───────────────────────────────────────── */
+
+.kilo-webdev-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr;
+  gap: 1.25rem;
+  height: calc(100vh - 10rem);
+}
+
+.kilo-webdev-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+.kilo-webdev-right {
+  display: flex;
+  flex-direction: column;
+  background: #0d121a;
+  border: 1px solid var(--kilo-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.kilo-tab-bar {
+  display: flex;
+  align-items: center;
+  background: #080c12;
+  border-bottom: 1px solid var(--kilo-border);
+  padding: 0.25rem 0.5rem;
+  gap: 0.25rem;
+}
+
+.kilo-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--kilo-text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kilo-tab-btn:hover {
+  color: #fff;
+  background: #141b26;
+}
+
+.kilo-tab-btn.active {
+  color: #fff;
+  background: #1c2535;
+  border-bottom: 2px solid var(--kilo-lime);
+}
+
+.kilo-tab-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  background: #0b1017;
+}
+
+/* ─── DOM/API/DB Packet Time Machine ─────────────────────────────────────── */
+
+.kilo-packet-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.kilo-packet-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  background: #111722;
+  border: 1px solid #1f2838;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.kilo-packet-item:hover,
+.kilo-packet-item.selected {
+  border-color: var(--kilo-cyan);
+  background: #162030;
+}
+
+.kilo-packet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.kilo-badge {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.kilo-badge.lime { background: rgba(198, 241, 53, 0.15); color: var(--kilo-lime); }
+.kilo-badge.cyan { background: rgba(34, 211, 238, 0.15); color: var(--kilo-cyan); }
+.kilo-badge.emerald { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+.kilo-badge.purple { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
+.kilo-badge.amber { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+.kilo-badge.rose { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
+
+/* ─── Quests & Top 100 Leaderboard ───────────────────────────────────────── */
+
+.kilo-quest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1rem;
+}
+
+.kilo-quest-card {
+  background: #0f141c;
+  border: 1px solid var(--kilo-border);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.kilo-quest-card:hover {
+  border-color: #2b374c;
+  transform: translateY(-2px);
+}
+
+.kilo-quest-card.completed {
+  border-color: rgba(198, 241, 53, 0.4);
+  background: linear-gradient(180deg, rgba(198, 241, 53, 0.05) 0%, #0f141c 100%);
+}
+
+.kilo-quest-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.kilo-quest-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.kilo-quest-reward {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--kilo-lime);
+}
+
+.kilo-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #1a2230;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.kilo-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--kilo-cyan) 0%, var(--kilo-lime) 100%);
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.kilo-btn-claim {
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  background: var(--kilo-lime);
+  color: #000;
+  transition: opacity 0.2s ease;
+}
+
+.kilo-btn-claim:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #252f40;
+  color: var(--kilo-text-dim);
+}
+
+/* ─── Top 100 Leaderboard Table ──────────────────────────────────────────── */
+
+.kilo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.kilo-table th {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  color: var(--kilo-text-dim);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--kilo-border);
+}
+
+.kilo-table td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid #141b26;
+  color: var(--kilo-text-main);
+}
+
+.kilo-table tr.current-user {
+  background: rgba(198, 241, 53, 0.08);
+  border-left: 3px solid var(--kilo-lime);
+}
+
+/* ─── Web Terminal & CLI Emulator ────────────────────────────────────────── */
+
+.kilo-terminal-box {
+  background: #06090e;
+  border: 1px solid #1c2432;
+  border-radius: 10px;
+  font-family: var(--font-family-mono, monospace);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 280px;
+}
+
+.kilo-terminal-line {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.kilo-terminal-line.prompt { color: var(--kilo-lime); font-weight: 600; }
+.kilo-terminal-line.success { color: #10b981; }
+.kilo-terminal-line.error { color: #f43f5e; }
+.kilo-terminal-line.info { color: var(--kilo-cyan); }
+.kilo-terminal-line.muted { color: var(--kilo-text-dim); }
+
+.kilo-terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  border-top: 1px solid #18202c;
+  padding-top: 0.5rem;
+}
+
+.kilo-terminal-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  flex: 1;
+}
+
+/* ─── Arena Battles & Live UI Preview ────────────────────────────────────── */
+
+.kilo-arena-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.kilo-arena-fighter {
+  background: #0d121a;
+  border: 1px solid var(--kilo-border);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kilo-arena-fighter.winner {
+  border-color: var(--kilo-lime);
+  box-shadow: 0 0 16px var(--kilo-lime-glow);
+}
+
+/* ─── Responsive utilities ────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .kilo-webdev-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .kilo-radar-receipt {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .kilo-arena-container {
+    grid-template-columns: 1fr;
+  }
+}

@@ -7,6 +7,38 @@ import "./styles.css"
 import { ProjectsRoute } from "./routes/projects/ProjectsRoute"
 import { configSections } from "./routes/config/sections"
 
+// Studio Routes
+const GatewayRoute = lazy(() => import("./routes/gateway/GatewayRoute").then((mod) => ({ default: mod.GatewayRoute })))
+const AutonomousAgentRoute = lazy(() =>
+  import("./routes/autonomous/AutonomousAgentRoute").then((mod) => ({ default: mod.AutonomousAgentRoute })),
+)
+const WebDevStudioRoute = lazy(() =>
+  import("./routes/webdev/WebDevStudioRoute").then((mod) => ({ default: mod.WebDevStudioRoute })),
+)
+const CodeModeRoute = lazy(() =>
+  import("./routes/codemode/CodeModeRoute").then((mod) => ({ default: mod.CodeModeRoute })),
+)
+const McpStudioRoute = lazy(() =>
+  import("./routes/mcp-studio/McpStudioRoute").then((mod) => ({ default: mod.McpStudioRoute })),
+)
+const KilobotsRoute = lazy(() =>
+  import("./routes/kilobots/KilobotsRoute").then((mod) => ({ default: mod.KilobotsRoute })),
+)
+const CliStudioRoute = lazy(() =>
+  import("./routes/cli-studio/CliStudioRoute").then((mod) => ({ default: mod.CliStudioRoute })),
+)
+const ArenaRoute = lazy(() => import("./routes/arena/ArenaRoute").then((mod) => ({ default: mod.ArenaRoute })))
+const QuestsRoute = lazy(() => import("./routes/quests/QuestsRoute").then((mod) => ({ default: mod.QuestsRoute })))
+const ProviderRegistryRoute = lazy(() =>
+  import("./routes/providers/ProviderRegistryRoute").then((mod) => ({ default: mod.ProviderRegistryRoute })),
+)
+const DeploymentCenterRoute = lazy(() =>
+  import("./routes/deployments/DeploymentCenterRoute").then((mod) => ({ default: mod.DeploymentCenterRoute })),
+)
+const SecurityCenterRoute = lazy(() =>
+  import("./routes/security/SecurityCenterRoute").then((mod) => ({ default: mod.SecurityCenterRoute })),
+)
+
 const ProjectConsoleRoute = lazy(() =>
   import("./routes/projects/ProjectConsoleRoute").then((mod) => ({ default: mod.ProjectConsoleRoute })),
 )
@@ -26,11 +58,29 @@ function routes() {
 render(
   () => (
     <Router root={App} base={base || undefined}>
+      {/* Kilo Ultimate Ecosystem Routes */}
+      <Route path="/" component={GatewayRoute} />
+      <Route path="/gateway" component={GatewayRoute} />
+      <Route path="/autonomous" component={AutonomousAgentRoute} />
+      <Route path="/webdev" component={WebDevStudioRoute} />
+      <Route path="/codemode" component={CodeModeRoute} />
+      <Route path="/mcp-studio" component={McpStudioRoute} />
+      <Route path="/kilobots" component={KilobotsRoute} />
+      <Route path="/cli-studio" component={CliStudioRoute} />
+      <Route path="/arena" component={ArenaRoute} />
+      <Route path="/quests" component={QuestsRoute} />
+      <Route path="/providers" component={ProviderRegistryRoute} />
+      <Route path="/deployments" component={DeploymentCenterRoute} />
+      <Route path="/security" component={SecurityCenterRoute} />
+
+      {/* Projects & Terminal Console */}
       <Route path="/projects" component={ProjectsRoute} />
       <Route path="/projects/:project" component={ProjectConsoleRoute} />
       <Route path="/projects/:project/settings" component={ConfigLayout}>
         {routes()}
       </Route>
+
+      {/* Account, Profile & Settings */}
       <Route path="/profile" component={ProfileRoute} />
       <Route path="/kilo/login" component={LoginRoute} />
       <Route path="/settings" component={ConfigLayout}>
@@ -39,7 +89,9 @@ render(
       <Route path="/config" component={ConfigLayout}>
         {routes()}
       </Route>
-      <Route path="*" component={ProjectsRoute} />
+
+      {/* Fallback */}
+      <Route path="*" component={GatewayRoute} />
     </Router>
   ),
   root,
