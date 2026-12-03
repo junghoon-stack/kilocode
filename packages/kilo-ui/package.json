@@ -6,6 +6,9 @@
   "exports": {
     "./font": "./src/components/font.tsx",
     "./button": "./src/components/button.tsx",
+    "./braille-spinner": "./src/components/braille-spinner.tsx",
+    "./braille-sparkline": "./src/components/braille-sparkline.tsx",
+    "./progress-bar": "./src/components/progress-bar.tsx",
     "./chart": "./src/components/chart.tsx",
     "./code": "./src/components/code.tsx",
     "./diff": "./src/components/diff.tsx",

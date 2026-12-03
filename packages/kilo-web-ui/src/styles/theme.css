@@ -37,7 +37,7 @@ html[data-theme="kilo-console"],
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
   --font-sans-loaded: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono-loaded: "Roboto Mono Variable", "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-mono-loaded: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   --font-jetbrains: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
   --font-family-sans: var(--font-sans-loaded);
   --font-family-mono: var(--font-mono-loaded);
@@ -45,12 +45,12 @@ html[data-theme="kilo-console"],
   --font-size-base: 0.75rem;
   --font-size-large: 0.875rem;
   --line-height-normal: 1.45;
-  --primary: oklch(0.9519 0.1569 108.263);
-  --primary-foreground: oklch(0.147 0.004 49.25);
-  --success: #89d185;
-  --warning: #cca700;
-  --critical: var(--destructive);
-  --info: #3794ff;
+  --primary: #D4FF00;
+  --primary-foreground: #070709;
+  --success: #34D399;
+  --warning: #F59E0B;
+  --critical: #EF4444;
+  --info: #22D3EE;
   --brand: var(--primary);
   --brand-fg: var(--primary-foreground);
   --brand-tint-08: color-mix(in oklab, var(--brand) 8%, transparent);
@@ -89,22 +89,26 @@ html[data-color-scheme="light"],
 html[data-color-scheme="dark"],
 .kilo-console.dark,
 .kilo-console {
-  --background: oklch(0.147 0.004 49.25);
-  --foreground: oklch(0.985 0.001 106.423);
-  --card: oklch(0.216 0.006 56.043);
-  --card-foreground: oklch(0.985 0.001 106.423);
-  --popover: oklch(0.216 0.006 56.043);
-  --popover-foreground: oklch(0.985 0.001 106.423);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.268 0.007 34.298);
-  --muted-foreground: oklch(0.709 0.01 56.259);
-  --accent: oklch(0.268 0.007 34.298);
-  --accent-foreground: oklch(0.985 0.001 106.423);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.553 0.013 58.071);
+  --background: #070709;
+  --foreground: #F8FAFC;
+  --card: #0E0E12;
+  --card-foreground: #F8FAFC;
+  --popover: #0E0E12;
+  --popover-foreground: #F8FAFC;
+  --secondary: #16161C;
+  --secondary-foreground: #F8FAFC;
+  --muted: #16161C;
+  --muted-foreground: #94A3B8;
+  --accent: #16161C;
+  --accent-foreground: #F8FAFC;
+  --destructive: #EF4444;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: rgba(212, 255, 0, 0.6);
+  --primary: #D4FF00;
+  --primary-foreground: #070709;
+  --brand: #D4FF00;
+  --brand-fg: #070709;
 }
 
 html[data-theme="kilo"],
@@ -164,6 +168,21 @@ html[data-theme="kilo-console"],
 [data-slot="source-badge"] {
   font-family: var(--font-family-mono);
   font-feature-settings: "calt" 0;
+}
+
+/* ===== Braille & progress bar primitives ===== */
+
+.kilo-braille-spinner,
+.kilo-braille-sparkline,
+.kilo-progress-bar {
+  color: var(--primary, #D4FF00);
+  font-family: var(--font-family-mono);
+  font-feature-settings: "cv11", "ss01";
+  line-height: 1;
+}
+
+.kilo-progress-bar {
+  letter-spacing: -0.05em;
 }
 
 .kilo-console ::selection {

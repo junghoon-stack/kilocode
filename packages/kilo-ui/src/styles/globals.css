@@ -30,11 +30,73 @@
   --font-size-large: var(--kilo-font-size-16);
 
   /* Tight border radius (~2px) */
-  --radius-xs: 2px;
-  --radius-sm: 2px;
+  --radius-xs: 1px;
+  --radius-sm: 1px;
   --radius-md: 2px;
-  --radius-lg: 4px;
-  --radius-xl: 6px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+
+  /* Signature Kilo type: Inter editorial, JetBrains Mono for metrics/code */
+  --font-family-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* ===== Signature dark palette (Kilo) ===== */
+
+html[data-theme="kilo"][data-color-scheme="dark"],
+html[data-theme="kilo"].dark,
+.kilo-console.dark {
+  --background: #070709;
+  --background-weak: #0E0E12;
+  --background-strong: #070709;
+  --background-stronger: #16161C;
+  --card: #0E0E12;
+  --card-foreground: #F8FAFC;
+  --popover: #0E0E12;
+  --popover-foreground: #F8FAFC;
+  --foreground: #F8FAFC;
+  --primary: #D4FF00;
+  --primary-foreground: #070709;
+  --brand: #D4FF00;
+  --brand-fg: #070709;
+  --secondary: #16161C;
+  --secondary-foreground: #F8FAFC;
+  --muted: #16161C;
+  --muted-foreground: #94A3B8;
+  --accent: #16161C;
+  --accent-foreground: #F8FAFC;
+  --destructive: #EF4444;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: rgba(212, 255, 0, 0.6);
+  --success: #34D399;
+  --warning: #F59E0B;
+  --info: #22D3EE;
+}
+
+/* ===== Restrained motion: no bounce, no large translates ===== */
+
+/* Calm deceleration curve for all state transitions. Components opt into
+   explicit 120-180ms transitions; no spring bounce or translateY > 4px. */
+:root {
+  --kilo-transition: 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== Braille & progress bar primitives ===== */
+
+.kilo-braille-spinner,
+.kilo-braille-sparkline,
+.kilo-progress-bar {
+  color: #D4FF00;
+  font-family: var(--font-family-mono);
+  font-feature-settings: "cv11", "ss01";
+  line-height: 1;
+}
+
+.kilo-progress-bar {
+  letter-spacing: -0.05em;
 }
 
 /* ===== Interactive cursors ===== */
