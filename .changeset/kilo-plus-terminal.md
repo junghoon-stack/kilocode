@@ -1,0 +1,5 @@
+---
+"@kilocode/cli": minor
+---
+
+Add **Kilo+**, the unified agentic terminal (`kilo +` / `kilo kiloplus`), with four integration modules. `kilo+ team "<goal>"` runs a five-role sub-agent fan-out (File-Picker, Thinker, Editor, Basher, Reviewer) where file picking and verification are real shell work, reviewer bounces loop back through the editor, and the free-tier session meter shows remaining focus-session minutes and the 0-cost experiment pool. `kilo+ auto "<goal>"` is a Claude Code-style unattended self-correction loop that runs your check/build/test script until the intercepted error log is clean. `cat error.log | kilo+ fix` maps piped errors to files, `git diff | kilo+ review` blocks secrets and destructive SQL, and `kilo+ inline --file --start --end` builds the inline-edit (Ctrl+K) request payload with imports and the enclosing declaration. Project rules from `.kilorules`, `AGENTS.md`, `CLAUDE.md`, and `.cursorrules` are auto-discovered and injected into every run, and quest/credit events flow into the Quest Center (`First Blood`, `Pipe Master`, `Zero Warning`, and friends).
